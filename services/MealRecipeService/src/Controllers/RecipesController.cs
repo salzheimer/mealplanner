@@ -109,7 +109,7 @@ public class RecipesController : BaseController
 
     //Ingredient endpoGuids
     [HttpGet("{recipeId:Guid}/ingredients")]
-     
+
     public async Task<IActionResult> GetIngredients(Guid recipeId)
     {
         var authenticatedUserId = GetAuthenticatedUserId();
@@ -184,7 +184,7 @@ public class RecipesController : BaseController
         return HandleResult(addedInstruction);
     }
     [HttpPut("{recipeId:Guid}/instructions/{instructionId:Guid}")]
-    [Authorize]
+
     public async Task<IActionResult> UpdateInstruction(Guid recipeId, Guid instructionId, [FromBody] UpdateRecipeInstructionRequest instruction)
     {
         var authenticatedUserId = GetAuthenticatedUserId();

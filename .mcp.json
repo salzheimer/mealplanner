@@ -1,0 +1,38 @@
+{
+  "mcpServers": {
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "identity_db": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://mealplanner_user:mealPlanner26!@localhost:5433/identity_db"
+      ],
+      "env": {}
+    },
+    "mealrecipe_db": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://mealplanner_user:mealPlanner26!@localhost:5434/mealrecipe_db"
+      ],
+      "env": {}
+    },
+    "plan_db": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://mealplanner_user:mealPlanner26!@localhost:5435/plan_db"
+      ],
+      "env": {}
+    }
+  }
+}

@@ -31,6 +31,12 @@ dotnet build services/GatewayBff/src/GatewayBff.csproj
 cd services/PlanService/src && dotnet run
 ```
 
+### Run tests
+```bash
+dotnet test shared/Shared.Tests/Shared.Tests.csproj
+dotnet test services/<ServiceName>/tests/<ServiceName>.Tests/<ServiceName>.Tests.csproj
+```
+
 ### View logs
 ```bash
 docker compose -f infrastructure/docker/docker-compose.yml logs -f <service-name>
@@ -84,10 +90,11 @@ Health check: `http://localhost:<port>/health`
 │   ├── IdentityService/src/             # JWT issuance, user registration/login
 │   ├── MealRecipeService/src/             # Recipes, ingredients, meal scheduling
 │   └── PlanService/src/             # Meal plans and meal item tracking
-└── shared/
-    ├── Shared.Models/               # DTOs, enums, JwtSettings record
-    ├── Shared.Services/             # TokenService, UserService, ServiceClient
-    └── Shared.Tests/
+├── shared/
+│   ├── Shared.Models/               # Result<T>, JwtSettings, Rebus event contracts
+│   ├── Shared.Services/             # TokenService, ServiceClient
+│   └── Shared.Tests/
+└── frontend/                        # React app (nginx-served), single browser entry point
 ```
 
 ---
@@ -100,6 +107,10 @@ Health check: `http://localhost:<port>/health`
 - **IdentityService**, **MealRecipeService**, and **PlanService** each own a separate Postgres database (`identity_db`, `meal_recipe_db`, `plan_db`) and connect via their own `ConnectionStrings__*` variable (injected via docker-compose environment). See `docs/plans/meal-planner-db-per-service-transition-plan.md`.
 - Services discover each other by Docker Compose service name (e.g. `http://meal_recipe_service/api/meal`).
 - All services expose `GET /health` returning `{ "status": "Healthy" }`.
+- **Event-driven cache sync:** IdentityService publishes user/group change events (Rebus over RabbitMQ);
+  MealRecipeService and PlanService each run a `CachedSyncHostedService` + consumers
+  (`UserChangedConsumer`, `GroupChangedConsumer`, `GroupMemberChangedConsumer`) to keep local caches in
+  sync. See `docs/plans/event-driven-identity-cache.md`.
 
 ### Request routing (frontend → api_gateway → services)
 
@@ -118,6 +129,8 @@ This table is the single source of truth for both `api_gateway`'s YARP config (`
 
 - **Engine:** PostgreSQL 17
 - **Databases:** `identity_db`, `meal_recipe_db`, `plan_db` — one per owning service, no cross-database queries.
+  (Note: the meal-recipe Postgres database itself is named `mealrecipe_db` — no underscore — while the
+  service/folder/container name uses `meal_recipe_db`.)
 - **User:** `mealplanner_user`
 - **Schema source of truth:** `infrastructure/postgres/{identity_db,meal_recipe_db,plan_db}/init.sql` — edit the file for the relevant service, not individual service code.
 - The volumes `identitydb_data`, `mealrecipedb_data`, `plandb_data` are external — create them manually before first run (see Essential Commands above). Each `init.sql` only runs on first initialization of its volume.
@@ -126,12 +139,11 @@ This table is the single source of truth for both `api_gateway`'s YARP config (`
 
 ## Shared Models (`Shared.Models` namespace)
 
-Enums mirror the postgres enum types exactly:
-- `MealType`: Breakfast, Lunch, Dinner, Snack
-- `ItemType`: Recipe, Homemade, StoreBought
-- `ItemStatus`: Unknown, Pending, Confirmed
+`Result.cs` (generic `Result<T>`/`ErrorType`) and `IdentityEvents.cs` (Rebus event contracts) live here.
+Note: `ItemStatus` currently lives in `PlanService.Models`, not `Shared.Models` — this violates the
+shared-types constraint below and should be moved if touched.
 
-`JwtSettings` is a record: `(Issuer, Audience, Secret, ExpiresMinutes)`
+`JwtSettings` is a record: `(Issuer, Audience, Secret, ExpiresMinutes, RefreshTokenExpiryDays = 7)`
 
 ---
 
