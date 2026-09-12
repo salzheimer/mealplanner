@@ -4,7 +4,8 @@ public record CreateMealRequest(
     string Name,
     string? Description,
     string? Notes,
-    int MealTypeId,
+    int? MealTypeId,
+    string MealTypeName,
     bool IsMultiDayMeal,
     Guid OwnerUserId
 );
@@ -13,7 +14,8 @@ public record UpdateMealRequest(
     string Name,
     string? Description,
     string? Notes,
-    int MealTypeId,
+    int? MealTypeId,
+    string MealTypeName,
     bool IsMultiDayMeal,
     Guid UpdatedBy
 );
@@ -53,9 +55,10 @@ public record MealSummaryResponse(
     string? Description,
     string? Notes,
     int MealTypeId,
+    string MealTypeName,
     bool IsMultiDayMeal,
     Guid OwnerUserId
-     
+
 
 );
 public record MealDetailResponse(
@@ -64,6 +67,7 @@ public record MealDetailResponse(
     string? Description,
     string? Notes,
     int MealTypeId,
+    string MealTypeName,
     bool IsMultiDayMeal,
     Guid OwnerUserId,
     DateTimeOffset? CreatedAt,

@@ -21,7 +21,7 @@ export default function DashboardPage() {
     return a.serveDate.localeCompare(b.serveDate)
   })
 
-  const getMeal = (mealId: number) => meals.find(m => m.id === mealId)
+  const getMeal = (mealId: string) => meals.find(m => m.id === mealId)
 
   return (
     <div className="max-w-2xl">

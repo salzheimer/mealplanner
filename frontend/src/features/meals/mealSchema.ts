@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-const MEAL_TYPES = ['Breakfast', 'Lunch', 'Dinner', 'Snack'] as const
+const MEAL_TYPES = ['breakfast', 'lunch', 'dinner', 'snack'] as const
 
 export const mealSchema = z.object({
   name: z.string().min(1, 'Meal name is required'),

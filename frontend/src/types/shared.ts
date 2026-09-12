@@ -1,24 +1,24 @@
-export type MealType = 'Breakfast' | 'Lunch' | 'Dinner' | 'Snack'
-export type ItemType = 'Recipe' | 'Homemade' | 'StoreBought'
-export type ItemStatus = 'Unknown' | 'Pending' | 'Confirmed'
-export type Permission = 'View' | 'Edit' | 'Comment' | 'Manage'
-export type SubjectType = 'User' | 'Group'
-export type ResourceType = 'Recipe' | 'Meal' | 'Plan'
+export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack'
+export type ItemType = 'recipe' | 'homemade' | 'store_bought'
+export type ItemStatus = 'confirmed' | 'pending' | 'unknown'
+export type Permission = 'view' | 'edit' | 'comment' | 'manage'
+export type SubjectType = 'user' | 'group'
+export type ResourceType = 'recipe' | 'meal' | 'plan'
 
 export interface ResourcePermission {
-  id: number
+  id: string
   resourceType: ResourceType
-  resourceId: number
+  resourceId: string
   subjectType: SubjectType
-  subjectId: number
+  subjectId: string
   permission: Permission
-  grantedBy: number
+  grantedBy: string
   grantedAt: string
   expiresAt: string | null
 }
 
 export interface ShareRequest {
   subjectType: SubjectType
-  subjectId: number
+  subjectId: string
   permission: Permission
 }

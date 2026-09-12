@@ -1,19 +1,19 @@
 export interface RecipeSummary {
-  id: number
+  id: string
   name: string
   description: string | null
   ranking: number | null
   cookTime: string | null
   prepTime: string | null
   servings: number | null
-  ownerUserId: number
+  ownerUserId: string
   createdAt: string
   updatedAt: string
 }
 
 export interface RecipeIngredient {
-  id: number
-  recipeId: number
+  id: string
+  recipeId: string
   name: string | null
   amount: number | null
   measurementType: string | null
@@ -23,8 +23,8 @@ export interface RecipeIngredient {
 }
 
 export interface RecipeInstruction {
-  id: number
-  recipeId: number
+  id: string
+  recipeId: string
   stepNumber: number | null
   description: string | null
   note: string | null
@@ -51,7 +51,7 @@ export interface CreateRecipe {
 }
 
 export interface UpdateRecipe extends CreateRecipe {
-  id: number
+  id: string
 }
 
 export interface CreateRecipeIngredient {
@@ -62,7 +62,7 @@ export interface CreateRecipeIngredient {
 }
 
 export interface UpdateRecipeIngredient extends CreateRecipeIngredient {
-  id: number
+  id: string
 }
 
 export interface CreateRecipeInstruction {
@@ -72,5 +72,5 @@ export interface CreateRecipeInstruction {
 }
 
 export interface UpdateRecipeInstruction extends CreateRecipeInstruction {
-  id: number
+  id: string
 }

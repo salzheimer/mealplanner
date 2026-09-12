@@ -17,11 +17,11 @@ export function useSharedPlans() {
   })
 }
 
-export function usePlan(id: number) {
+export function usePlan(id: string | undefined) {
   return useQuery({
-    queryKey: queryKeys.plans.detail(id),
-    queryFn: () => planService.get(id),
-    enabled: id > 0,
+    queryKey: queryKeys.plans.detail(id ?? ''),
+    queryFn: () => planService.get(id!),
+    enabled: id !== undefined,
   })
 }
 
@@ -33,7 +33,7 @@ export function useCreatePlan() {
   })
 }
 
-export function useUpdatePlan(id: number) {
+export function useUpdatePlan(id: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (data: UpdatePlan) => planService.update(id, data),
@@ -47,7 +47,7 @@ export function useUpdatePlan(id: number) {
 export function useDeletePlan() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (id: number) => planService.delete(id),
+    mutationFn: (id: string) => planService.delete(id),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.plans.all }),
   })
 }

@@ -134,13 +134,13 @@ describe('ConfirmDialog', () => {
 
 // ── Badge ─────────────────────────────────────────────────────────────────────
 
-const mealTypes: MealType[] = ['Breakfast', 'Lunch', 'Dinner', 'Snack']
-const itemTypes: ItemType[] = ['Recipe', 'Homemade', 'StoreBought']
-const itemStatuses: ItemStatus[] = ['Unknown', 'Pending', 'Confirmed']
+const mealTypes: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack']
+const itemTypes: ItemType[] = ['recipe', 'homemade', 'store_bought']
+const itemStatuses: ItemStatus[] = ['unknown', 'pending', 'confirmed']
 
 describe('Badge', () => {
   it('renders the label', () => {
-    render(<Badge label="Breakfast" variant="Breakfast" />)
+    render(<Badge label="Breakfast" variant="breakfast" />)
     expect(screen.getByText('Breakfast')).toBeInTheDocument()
   })
 

@@ -6,7 +6,7 @@ describe('tokenUtils', () => {
     it('decodes the mock access token correctly', () => {
       const payload = decodeJwt(authFixtures.loginResponse.accessToken)
       expect(payload).not.toBeNull()
-      expect(payload?.sub).toBe('1')
+      expect(payload?.sub).toBe('00000000-0000-0000-0000-000000000001')
       expect(payload?.email).toBe('test@example.com')
     })
 
@@ -19,7 +19,7 @@ describe('tokenUtils', () => {
   describe('userFromToken', () => {
     it('extracts user from valid token', () => {
       const user = userFromToken(authFixtures.loginResponse.accessToken)
-      expect(user).toEqual({ id: 1, email: 'test@example.com', displayName: undefined })
+      expect(user).toEqual({ id: '00000000-0000-0000-0000-000000000001', email: 'test@example.com', displayName: 'Test User' })
     })
 
     it('returns null for invalid token', () => {

@@ -2,72 +2,72 @@ import type { Meal, MealItem } from '../../types/meal'
 
 const mealList: Meal[] = [
   {
-    id: 1,
+    id: 'meal-1',
     name: 'Pasta Night',
     description: 'Classic Italian pasta dinner for the family.',
     notes: null,
-    mealType: 'Dinner',
+    mealTypeName: 'dinner',
     isMultiDayMeal: false,
-    ownerUserId: 1,
+    ownerUserId: 'user-1',
     createdAt: '2026-01-15T12:00:00Z',
     updatedAt: '2026-01-15T12:00:00Z',
   },
   {
-    id: 2,
+    id: 'meal-2',
     name: 'Weekend Brunch',
     description: 'Lazy weekend morning spread.',
     notes: 'Make extra for leftovers.',
-    mealType: 'Breakfast',
+    mealTypeName: 'breakfast',
     isMultiDayMeal: false,
-    ownerUserId: 1,
+    ownerUserId: 'user-1',
     createdAt: '2026-01-16T12:00:00Z',
     updatedAt: '2026-01-16T12:00:00Z',
   },
   {
-    id: 3,
+    id: 'meal-3',
     name: 'Taco Tuesday',
     description: 'Build-your-own taco bar.',
     notes: null,
-    mealType: 'Dinner',
+    mealTypeName: 'dinner',
     isMultiDayMeal: false,
-    ownerUserId: 1,
+    ownerUserId: 'user-1',
     createdAt: '2026-01-17T12:00:00Z',
     updatedAt: '2026-01-17T12:00:00Z',
   },
   {
-    id: 4,
+    id: 'meal-4',
     name: 'Soup & Salad',
     description: 'Light weekday lunch.',
     notes: null,
-    mealType: 'Lunch',
+    mealTypeName: 'lunch',
     isMultiDayMeal: false,
-    ownerUserId: 1,
+    ownerUserId: 'user-1',
     createdAt: '2026-01-18T12:00:00Z',
     updatedAt: '2026-01-18T12:00:00Z',
   },
 ]
 
-const mealItemsMap: Record<number, MealItem[]> = {
-  1: [
-    { id: 1, mealId: 1, name: 'Pasta Primavera', recipeId: 1, itemType: 'Recipe', createdAt: '2026-01-15T12:00:00Z', updatedAt: '2026-01-15T12:00:00Z' },
-    { id: 2, mealId: 1, name: 'Garlic bread', recipeId: null, itemType: 'Homemade', createdAt: '2026-01-15T12:00:00Z', updatedAt: '2026-01-15T12:00:00Z' },
-    { id: 3, mealId: 1, name: 'Sparkling water', recipeId: null, itemType: 'StoreBought', createdAt: '2026-01-15T12:00:00Z', updatedAt: '2026-01-15T12:00:00Z' },
+const mealItemsMap: Record<string, MealItem[]> = {
+  'meal-1': [
+    { id: 'mealitem-1', mealId: 'meal-1', name: 'Pasta Primavera', recipeId: 'recipe-1', itemTypeName: 'recipe', createdAt: '2026-01-15T12:00:00Z', updatedAt: '2026-01-15T12:00:00Z' },
+    { id: 'mealitem-2', mealId: 'meal-1', name: 'Garlic bread', recipeId: null, itemTypeName: 'homemade', createdAt: '2026-01-15T12:00:00Z', updatedAt: '2026-01-15T12:00:00Z' },
+    { id: 'mealitem-3', mealId: 'meal-1', name: 'Sparkling water', recipeId: null, itemTypeName: 'store_bought', createdAt: '2026-01-15T12:00:00Z', updatedAt: '2026-01-15T12:00:00Z' },
   ],
-  2: [
-    { id: 4, mealId: 2, name: 'Avocado Toast', recipeId: 3, itemType: 'Recipe', createdAt: '2026-01-16T12:00:00Z', updatedAt: '2026-01-16T12:00:00Z' },
-    { id: 5, mealId: 2, name: 'Orange juice', recipeId: null, itemType: 'StoreBought', createdAt: '2026-01-16T12:00:00Z', updatedAt: '2026-01-16T12:00:00Z' },
+  'meal-2': [
+    { id: 'mealitem-4', mealId: 'meal-2', name: 'Avocado Toast', recipeId: 'recipe-3', itemTypeName: 'recipe', createdAt: '2026-01-16T12:00:00Z', updatedAt: '2026-01-16T12:00:00Z' },
+    { id: 'mealitem-5', mealId: 'meal-2', name: 'Orange juice', recipeId: null, itemTypeName: 'store_bought', createdAt: '2026-01-16T12:00:00Z', updatedAt: '2026-01-16T12:00:00Z' },
   ],
-  3: [
-    { id: 6, mealId: 3, name: 'Taco shells', recipeId: null, itemType: 'StoreBought', createdAt: '2026-01-17T12:00:00Z', updatedAt: '2026-01-17T12:00:00Z' },
-    { id: 7, mealId: 3, name: 'Seasoned beef', recipeId: null, itemType: 'Homemade', createdAt: '2026-01-17T12:00:00Z', updatedAt: '2026-01-17T12:00:00Z' },
+  'meal-3': [
+    { id: 'mealitem-6', mealId: 'meal-3', name: 'Taco shells', recipeId: null, itemTypeName: 'store_bought', createdAt: '2026-01-17T12:00:00Z', updatedAt: '2026-01-17T12:00:00Z' },
+    { id: 'mealitem-7', mealId: 'meal-3', name: 'Seasoned beef', recipeId: null, itemTypeName: 'homemade', createdAt: '2026-01-17T12:00:00Z', updatedAt: '2026-01-17T12:00:00Z' },
   ],
-  4: [
-    { id: 8, mealId: 4, name: 'Chicken Soup', recipeId: 2, itemType: 'Recipe', createdAt: '2026-01-18T12:00:00Z', updatedAt: '2026-01-18T12:00:00Z' },
+  'meal-4': [
+    { id: 'mealitem-8', mealId: 'meal-4', name: 'Chicken Soup', recipeId: 'recipe-2', itemTypeName: 'recipe', createdAt: '2026-01-18T12:00:00Z', updatedAt: '2026-01-18T12:00:00Z' },
   ],
 }
 
 export const mealFixtures = {
   list: mealList,
-  detail: (id: number): Meal => mealList.find(m => m.id === id) ?? mealList[0],
-  items: (mealId: number): MealItem[] => mealItemsMap[mealId] ?? [],
+  detail: (id: string): Meal => mealList.find(m => m.id === id) ?? mealList[0],
+  items: (mealId: string): MealItem[] => mealItemsMap[mealId] ?? [],
 }

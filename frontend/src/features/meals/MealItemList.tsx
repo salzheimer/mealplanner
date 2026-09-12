@@ -8,17 +8,18 @@ import Badge from '../../components/ui/Badge'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import type { MealItem } from '../../types/meal'
 import type { ItemType } from '../../types/shared'
+import { displayLabel } from '../../utils/labels'
 
 interface MealItemListProps {
-  mealId: number
+  mealId: string
   items: MealItem[]
   canEdit: boolean
 }
 
 const ITEM_TYPE_OPTIONS = [
-  { value: 'Recipe' as ItemType, label: 'Recipe' },
-  { value: 'Homemade' as ItemType, label: 'Homemade' },
-  { value: 'StoreBought' as ItemType, label: 'Store-bought' },
+  { value: 'recipe' as ItemType, label: 'Recipe' },
+  { value: 'homemade' as ItemType, label: 'Homemade' },
+  { value: 'store_bought' as ItemType, label: 'Store-bought' },
 ]
 
 export default function MealItemList({ mealId, items, canEdit }: MealItemListProps) {
@@ -29,41 +30,41 @@ export default function MealItemList({ mealId, items, canEdit }: MealItemListPro
 
   const [adding, setAdding] = useState(false)
   const [newName, setNewName] = useState('')
-  const [newType, setNewType] = useState<ItemType>('Homemade')
+  const [newType, setNewType] = useState<ItemType>('homemade')
   const [newRecipeId, setNewRecipeId] = useState('')
 
-  const [editingId, setEditingId] = useState<number | null>(null)
+  const [editingId, setEditingId] = useState<string | null>(null)
   const [editName, setEditName] = useState('')
-  const [editType, setEditType] = useState<ItemType>('Homemade')
+  const [editType, setEditType] = useState<ItemType>('homemade')
   const [editRecipeId, setEditRecipeId] = useState('')
 
-  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null)
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
 
   const recipeOptions = (recipes ?? []).map(r => ({ value: String(r.id), label: r.name }))
 
   async function handleAdd() {
     await createItem.mutateAsync({
       name: newName.trim() || undefined,
-      itemType: newType,
-      recipeId: newType === 'Recipe' && newRecipeId ? Number(newRecipeId) : undefined,
+      itemTypeName: newType,
+      recipeId: newType === 'recipe' && newRecipeId ? newRecipeId : undefined,
     })
     setAdding(false)
     setNewName('')
-    setNewType('Homemade')
+    setNewType('homemade')
     setNewRecipeId('')
   }
 
   async function handleUpdate(item: MealItem) {
     await updateItem.mutateAsync({
       id: item.id,
-      itemType: editType,
+      itemTypeName: editType,
       name: editName.trim() || undefined,
-      recipeId: editType === 'Recipe' && editRecipeId ? Number(editRecipeId) : undefined,
+      recipeId: editType === 'recipe' && editRecipeId ? editRecipeId : undefined,
     })
     setEditingId(null)
   }
 
-  async function handleDelete(id: number) {
+  async function handleDelete(id: string) {
     await deleteItem.mutateAsync(id)
     setConfirmDeleteId(null)
   }
@@ -71,7 +72,7 @@ export default function MealItemList({ mealId, items, canEdit }: MealItemListPro
   function startEdit(item: MealItem) {
     setEditingId(item.id)
     setEditName(item.name ?? '')
-    setEditType(item.itemType)
+    setEditType(item.itemTypeName)
     setEditRecipeId(item.recipeId ? String(item.recipeId) : '')
   }
 
@@ -101,7 +102,7 @@ export default function MealItemList({ mealId, items, canEdit }: MealItemListPro
                   onChange={e => setEditType(e.target.value as ItemType)}
                   aria-label="Item type"
                 />
-                {editType === 'Recipe' ? (
+                {editType === 'recipe' ? (
                   <Select
                     options={recipeOptions}
                     placeholder="Select a recipe"
@@ -128,7 +129,7 @@ export default function MealItemList({ mealId, items, canEdit }: MealItemListPro
             ) : (
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Badge label={item.itemType} variant={item.itemType} />
+                  <Badge label={displayLabel(item.itemTypeName)} variant={item.itemTypeName} />
                   <span className="text-sm text-gray-900">{item.name ?? 'Unnamed item'}</span>
                 </div>
                 {canEdit && (
@@ -155,7 +156,7 @@ export default function MealItemList({ mealId, items, canEdit }: MealItemListPro
             onChange={e => setNewType(e.target.value as ItemType)}
             aria-label="Item type"
           />
-          {newType === 'Recipe' ? (
+          {newType === 'recipe' ? (
             <Select
               options={recipeOptions}
               placeholder="Select a recipe"

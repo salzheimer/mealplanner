@@ -4,6 +4,7 @@ import Badge from '../../components/ui/Badge'
 import type { MealPlan } from '../../types/plan'
 import type { Meal } from '../../types/meal'
 import { formatShortDate, isToday } from '../../utils/dateUtils'
+import { displayLabel } from '../../utils/labels'
 
 interface UpcomingMealCardProps {
   mealPlan: MealPlan
@@ -28,7 +29,7 @@ export default function UpcomingMealCard({ mealPlan, meal }: UpcomingMealCardPro
         </Link>
         {meal && (
           <div className="mt-0.5 flex items-center gap-2">
-            <Badge label={meal.mealType} variant={meal.mealType} />
+            <Badge label={displayLabel(meal.mealTypeName)} variant={meal.mealTypeName} />
           </div>
         )}
       </div>

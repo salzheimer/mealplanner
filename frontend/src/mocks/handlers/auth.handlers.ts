@@ -34,8 +34,8 @@ export const authHandlers = [
   http.get('/api/auth/users/search', ({ request }) => {
     const q = new URL(request.url).searchParams.get('q') ?? ''
     const users = [
-      { id: 2, email: 'alice@example.com', displayName: 'Alice' },
-      { id: 3, email: 'bob@example.com', displayName: 'Bob' },
+      { id: '00000000-0000-0000-0000-000000000002', email: 'alice@example.com', displayName: 'Alice' },
+      { id: '00000000-0000-0000-0000-000000000003', email: 'bob@example.com', displayName: 'Bob' },
     ]
     const results = q ? users.filter(u => u.email.includes(q) || u.displayName?.toLowerCase().includes(q.toLowerCase())) : []
     return HttpResponse.json(results)

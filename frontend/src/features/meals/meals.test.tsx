@@ -68,7 +68,7 @@ describe('MealListPage', () => {
 
 describe('MealDetailPage', () => {
   it('renders meal name, type badge, and items', async () => {
-    renderWithRouter(appRoutes, ['/meals/1'])
+    renderWithRouter(appRoutes, ['/meals/meal-1'])
     expect(await screen.findByRole('heading', { name: 'Pasta Night' })).toBeInTheDocument()
     expect(await screen.findByText('Pasta Primavera')).toBeInTheDocument()
     expect(screen.getByText('Garlic bread')).toBeInTheDocument()
@@ -76,7 +76,7 @@ describe('MealDetailPage', () => {
 
   it('shows error when meal not found', async () => {
     server.use(http.get('/api/meal/:id', () => HttpResponse.json({ message: 'Not found' }, { status: 404 })))
-    renderWithRouter(appRoutes, ['/meals/999'])
+    renderWithRouter(appRoutes, ['/meals/meal-999'])
     expect(await screen.findByText(/meal not found/i)).toBeInTheDocument()
   })
 })

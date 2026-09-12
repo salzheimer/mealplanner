@@ -1,11 +1,11 @@
 import type { ItemStatus } from './shared'
 
 export interface PlanSummary {
-  id: number
+  id: string
   name: string | null
   startDate: string
   endDate: string | null
-  ownerUserId: number
+  ownerUserId: string
   createdAt: string
   updatedAt: string
 }
@@ -15,32 +15,32 @@ export interface PlanDetail extends PlanSummary {
 }
 
 export interface MealPlan {
-  id: number
-  mealId: number
-  planId: number
+  id: string
+  mealId: string
+  planId: string
   serveDate: string | null
   endDate: string | null
-  addedByUserId: number
+  addedByUserId: string
   createdAt: string
   updatedAt: string
 }
 
 export interface MealItemPlan {
-  id: number
-  mealPlanId: number
-  mealItemId: number
-  assignedToUserId: number | null
+  id: string
+  mealPlanId: string
+  mealItemId: string
+  assignedToUser: string | null
   assignedToGuestName: string | null
-  status: ItemStatus
+  statusTypeName: ItemStatus
   notes: string | null
   createdAt: string
   updatedAt: string
 }
 
 export interface PlanShare {
-  id: number
-  planId: number
-  sharedWithUserId: number
+  id: string
+  planId: string
+  sharedWithUserId: string
   permission: string
   createdAt: string
 }
@@ -52,41 +52,41 @@ export interface CreatePlan {
 }
 
 export interface UpdatePlan extends CreatePlan {
-  id: number
+  id: string
 }
 
 export interface CreateMealPlan {
-  mealId: number
-  planId: number
+  mealId: string
+  planId: string
   serveDate?: string
   endDate?: string
 }
 
 export interface UpdateMealPlan {
-  id: number
+  id: string
   serveDate?: string
   endDate?: string
 }
 
 export interface CreateMealItemPlan {
-  mealItemId: number
-  assignedToUserId?: number
+  mealItemId: string
+  assignedToUser?: string
   assignedToGuestName?: string
-  status?: ItemStatus
+  statusTypeName?: ItemStatus
   notes?: string
 }
 
 export interface UpdateMealItemPlan {
-  id: number
-  assignedToUserId?: number
+  id: string
+  assignedToUser?: string
   assignedToGuestName?: string
-  status?: ItemStatus
+  statusTypeName?: ItemStatus
   notes?: string
 }
 
 export interface CreatePlanShare {
-  planId: number
-  sharedWithUserId: number
+  planId: string
+  sharedWithUserId: string
   permission: string
 }
 

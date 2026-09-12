@@ -12,13 +12,13 @@ import { recipeSchema, type RecipeFormData, parseDurationToForm, formToDuration 
 
 export default function RecipeFormPage() {
   const { id } = useParams<{ id?: string }>()
-  const recipeId = id ? Number(id) : undefined
+  const recipeId = id
   const isEdit = recipeId !== undefined
   const navigate = useNavigate()
 
-  const { data: recipe, isLoading: isLoadingRecipe } = useRecipe(recipeId ?? 0)
+  const { data: recipe, isLoading: isLoadingRecipe } = useRecipe(recipeId)
   const createRecipe = useCreateRecipe()
-  const updateRecipe = useUpdateRecipe(recipeId ?? 0)
+  const updateRecipe = useUpdateRecipe(recipeId ?? '')
 
   const {
     register,

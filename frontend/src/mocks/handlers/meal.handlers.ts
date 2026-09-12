@@ -14,7 +14,7 @@ export const mealHandlers = [
   }),
 
   http.get('/api/meal/:id', ({ params }) => {
-    return HttpResponse.json(mealFixtures.detail(Number(params.id)))
+    return HttpResponse.json(mealFixtures.detail(params.id as string))
   }),
 
   http.post('/api/meal', async ({ request }) => {
@@ -22,7 +22,7 @@ export const mealHandlers = [
     const newMeal = {
       ...mealFixtures.list[0],
       ...body,
-      id: 99,
+      id: 'meal-99',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     }
@@ -40,8 +40,8 @@ export const mealHandlers = [
   }),
 
   http.post('/api/meal/:mealId/clone', ({ params }) => {
-    const original = mealFixtures.detail(Number(params.mealId))
-    return HttpResponse.json({ ...original, id: 100, name: `${original.name} (copy)` }, { status: 201 })
+    const original = mealFixtures.detail(params.mealId as string)
+    return HttpResponse.json({ ...original, id: 'meal-100', name: `${original.name} (copy)` }, { status: 201 })
   }),
 
   http.get('/api/meal/:mealId/shares', () => {
@@ -58,17 +58,17 @@ export const mealHandlers = [
 
   // Meal items
   http.get('/api/meal/:mealId/items', ({ params }) => {
-    return HttpResponse.json(mealFixtures.items(Number(params.mealId)))
+    return HttpResponse.json(mealFixtures.items(params.mealId as string))
   }),
 
   http.post('/api/meal/:mealId/items', async ({ params, request }) => {
     const body = await request.json() as CreateMealItem
     const newItem = {
-      id: 200,
-      mealId: Number(params.mealId),
+      id: 'mealitem-200',
+      mealId: params.mealId as string,
       name: body.name ?? null,
       recipeId: body.recipeId ?? null,
-      itemType: body.itemType,
+      itemTypeName: body.itemTypeName,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     }
@@ -77,7 +77,7 @@ export const mealHandlers = [
 
   http.put('/api/meal/items', async ({ request }) => {
     const body = await request.json() as UpdateMealItem
-    const allItems = [1, 2, 3, 4].flatMap(id => mealFixtures.items(id))
+    const allItems = mealFixtures.list.flatMap(m => mealFixtures.items(m.id))
     const existing = allItems.find(i => i.id === body.id) ?? allItems[0]
     return HttpResponse.json({ ...existing, ...body, updatedAt: new Date().toISOString() })
   }),

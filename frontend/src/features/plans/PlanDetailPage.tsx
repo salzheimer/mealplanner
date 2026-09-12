@@ -14,7 +14,7 @@ import type { Permission, ResourcePermission } from '../../types/shared'
 
 export default function PlanDetailPage() {
   const { id } = useParams<{ id: string }>()
-  const planId = Number(id)
+  const planId = id!
   const navigate = useNavigate()
   const { user } = useAuth()
 
@@ -44,7 +44,7 @@ export default function PlanDetailPage() {
     }
   }
 
-  async function handleGrantShare(subjectId: number, permission: Permission) {
+  async function handleGrantShare(subjectId: string, permission: Permission) {
     await planService.shares.grant({
       planId,
       sharedWithUserId: subjectId,
@@ -54,7 +54,7 @@ export default function PlanDetailPage() {
     setShares(data as unknown as ResourcePermission[])
   }
 
-  async function handleRevokeShare(shareId: number) {
+  async function handleRevokeShare(shareId: string) {
     await planService.shares.revoke(planId, shareId)
     setShares(prev => prev.filter(s => s.id !== shareId))
   }

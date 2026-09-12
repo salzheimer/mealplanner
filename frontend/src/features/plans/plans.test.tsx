@@ -57,14 +57,14 @@ describe('PlanListPage', () => {
 
 describe('PlanDetailPage', () => {
   it('renders plan name and calendar', async () => {
-    renderWithRouter(appRoutes, ['/plans/1'])
+    renderWithRouter(appRoutes, ['/plans/plan-1'])
     expect(await screen.findByRole('heading', { name: 'Week of May 19' })).toBeInTheDocument()
     expect(await screen.findByText('Calendar')).toBeInTheDocument()
   })
 
   it('shows error when plan not found', async () => {
     server.use(http.get('/api/plans/:id', () => HttpResponse.json({ message: 'Not found' }, { status: 404 })))
-    renderWithRouter(appRoutes, ['/plans/999'])
+    renderWithRouter(appRoutes, ['/plans/plan-999'])
     expect(await screen.findByText(/plan not found/i)).toBeInTheDocument()
   })
 })

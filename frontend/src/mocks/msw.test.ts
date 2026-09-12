@@ -9,27 +9,27 @@ describe('MSW fixtures type safety', () => {
   })
 
   it('recipe fixture detail returns by id', () => {
-    const detail = recipeFixtures.detail(1)
-    expect(detail.id).toBe(1)
+    const detail = recipeFixtures.detail('recipe-1')
+    expect(detail.id).toBe('recipe-1')
     expect(detail.ingredients.length).toBeGreaterThan(0)
     expect(detail.instructions.length).toBeGreaterThan(0)
   })
 
   it('recipe fixture detail falls back to first item for unknown id', () => {
-    expect(recipeFixtures.detail(9999).id).toBe(1)
+    expect(recipeFixtures.detail('recipe-unknown').id).toBe('recipe-1')
   })
 
   it('meal fixture list covers all MealType values', () => {
-    const types = mealFixtures.list.map(m => m.mealType)
-    expect(types).toContain('Breakfast')
-    expect(types).toContain('Lunch')
-    expect(types).toContain('Dinner')
+    const types = mealFixtures.list.map(m => m.mealTypeName)
+    expect(types).toContain('breakfast')
+    expect(types).toContain('lunch')
+    expect(types).toContain('dinner')
   })
 
   it('meal fixture items returns correct items for a meal', () => {
-    const items = mealFixtures.items(1)
+    const items = mealFixtures.items('meal-1')
     expect(items.length).toBeGreaterThan(0)
-    expect(items.every(i => i.mealId === 1)).toBe(true)
+    expect(items.every(i => i.mealId === 'meal-1')).toBe(true)
   })
 
   it('plan fixture date range filter works', () => {
@@ -76,7 +76,7 @@ describe('MSW server integration', () => {
   })
 
   it('handles DELETE returning 204', async () => {
-    const response = await fetch('/api/recipes/1', { method: 'DELETE' })
+    const response = await fetch('/api/recipes/recipe-1', { method: 'DELETE' })
     expect(response.status).toBe(204)
   })
 })

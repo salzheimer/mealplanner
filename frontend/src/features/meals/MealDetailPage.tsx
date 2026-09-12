@@ -11,10 +11,11 @@ import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import ShareModal from '../../components/ui/ShareModal'
 import MealItemList from './MealItemList'
 import type { Permission, ResourcePermission } from '../../types/shared'
+import { displayLabel } from '../../utils/labels'
 
 export default function MealDetailPage() {
   const { id } = useParams<{ id: string }>()
-  const mealId = Number(id)
+  const mealId = id!
   const navigate = useNavigate()
   const { user } = useAuth()
 
@@ -45,13 +46,13 @@ export default function MealDetailPage() {
     }
   }
 
-  async function handleGrantShare(subjectId: number, permission: Permission) {
-    await mealService.shares.grant(mealId, { subjectType: 'User', subjectId, permission })
+  async function handleGrantShare(subjectId: string, permission: Permission) {
+    await mealService.shares.grant(mealId, { subjectType: 'user', subjectId, permission })
     const data = await mealService.shares.list(mealId)
     setShares(data)
   }
 
-  async function handleRevokeShare(shareId: number) {
+  async function handleRevokeShare(shareId: string) {
     await mealService.shares.revoke(mealId, shareId)
     setShares(prev => prev.filter(s => s.id !== shareId))
   }
@@ -97,7 +98,7 @@ export default function MealDetailPage() {
       />
 
       <div className="mt-2 flex items-center gap-3">
-        <Badge label={meal.mealType} variant={meal.mealType} />
+        <Badge label={displayLabel(meal.mealTypeName)} variant={meal.mealTypeName} />
         {meal.isMultiDayMeal && <span className="text-xs text-blue-600">Multi-day meal</span>}
       </div>
 

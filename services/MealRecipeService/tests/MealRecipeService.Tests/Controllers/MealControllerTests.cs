@@ -45,7 +45,7 @@ public class MealControllerTests
 
     private static MealDetailResponse MakeMeal(Guid? id = null) => new(
         id ?? MealId, "Monday Dinner", "A hearty dinner", null,
-        1, false, UserId, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow, UserId
+        1, "dinner", false, UserId, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow, UserId
     );
 
     private static MealItemDetailResponse MakeMealItem(Guid? id = null, Guid? mealId = null, Guid? recipeId = null) => new(
@@ -68,7 +68,7 @@ public class MealControllerTests
     {
         var meals = new List<MealSummaryResponse>
         {
-            new(MealId, "Monday Dinner", null, null, 1, false, UserId)
+            new(MealId, "Monday Dinner", null, null, 1, "dinner", false, UserId)
         };
         _mealService.Setup(s => s.GetAllMealsAsync(UserId))
             .ReturnsAsync(Result<IEnumerable<MealSummaryResponse>>.Success(meals));
@@ -124,7 +124,7 @@ public class MealControllerTests
     [Fact]
     public async Task CreateMeal_ValidMeal_Returns200WithMeal()
     {
-        var request = new CreateMealRequest("Monday Dinner", null, null, 1, false, UserId);
+        var request = new CreateMealRequest("Monday Dinner", null, null, 1, "dinner", false, UserId);
         _mealService.Setup(s => s.CreateMealAsync(UserId, request))
             .ReturnsAsync(Result<MealDetailResponse>.Success(MakeMeal()));
 
@@ -138,7 +138,7 @@ public class MealControllerTests
     [Fact]
     public async Task CreateMeal_ServiceFailure_Returns400()
     {
-        var request = new CreateMealRequest("", null, null, 1, false, UserId);
+        var request = new CreateMealRequest("", null, null, 1, "dinner", false, UserId);
         _mealService.Setup(s => s.CreateMealAsync(UserId, request))
             .ReturnsAsync(Result<MealDetailResponse>.Failure(MealErrors.UnableToCreate));
 
@@ -152,7 +152,7 @@ public class MealControllerTests
     [Fact]
     public async Task UpdateMeal_ExistingMeal_Returns200WithMeal()
     {
-        var request = new UpdateMealRequest(MealId, "Updated Dinner", null, null, 1, false, UserId);
+        var request = new UpdateMealRequest(MealId, "Updated Dinner", null, null, 1, "dinner", false, UserId);
         _mealService.Setup(s => s.UpdateMealAsync(UserId, request))
             .ReturnsAsync(Result<MealDetailResponse>.Success(MakeMeal()));
 
@@ -166,7 +166,7 @@ public class MealControllerTests
     [Fact]
     public async Task UpdateMeal_NonExistentMeal_Returns400()
     {
-        var request = new UpdateMealRequest(Guid.NewGuid(), "Updated Dinner", null, null, 1, false, UserId);
+        var request = new UpdateMealRequest(Guid.NewGuid(), "Updated Dinner", null, null, 1, "dinner", false, UserId);
         _mealService.Setup(s => s.UpdateMealAsync(UserId, request))
             .ReturnsAsync(Result<MealDetailResponse>.Failure(MealErrors.UnableToUpdate));
 
@@ -277,7 +277,7 @@ public class MealControllerTests
     {
         var shared = new List<MealSummaryResponse>
         {
-            new(MealId, "Monday Dinner", null, null, 1, false, UserId)
+            new(MealId, "Monday Dinner", null, null, 1, "dinner", false, UserId)
         };
         _mealService.Setup(s => s.GetMealsSharedWithMeAsync(UserId))
             .ReturnsAsync(Result<IEnumerable<MealSummaryResponse>>.Success(shared));

@@ -9,7 +9,7 @@ import { useCreateMealPlan } from '../../hooks/useMealPlans'
 interface AddMealToPlanModalProps {
   isOpen: boolean
   onClose: () => void
-  planId: number
+  planId: string
   defaultServeDate?: string
 }
 
@@ -30,7 +30,7 @@ export default function AddMealToPlanModal({ isOpen, onClose, planId, defaultSer
     }
     setError(null)
     await createMealPlan.mutateAsync({
-      mealId: Number(selectedMealId),
+      mealId: selectedMealId,
       planId,
       serveDate: serveDate || undefined,
     })

@@ -36,12 +36,17 @@ public class MealService : IMealService
 
     public async Task<Result<MealDetailResponse>> CreateMealAsync(Guid userId, CreateMealRequest mealCreateDto)
     {
+        var mealType = await ResolveMealType(mealCreateDto.MealTypeId, mealCreateDto.MealTypeName);
+        if (mealType == null)
+            return Result<MealDetailResponse>.Failure(MealErrors.InvalidInput);
+
         var meal = new Meal
         {
             Name = mealCreateDto.Name,
             Description = mealCreateDto.Description,
             Notes = mealCreateDto.Notes,
-            MealTypeId = mealCreateDto.MealTypeId,
+            MealTypeId = mealType.Id,
+            MealType = mealType,
             IsMultiDayMeal = mealCreateDto.IsMultiDayMeal,
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow,
@@ -52,6 +57,13 @@ public class MealService : IMealService
             return Result<MealDetailResponse>.Failure(MealErrors.UnableToCreate);
 
         return Result<MealDetailResponse>.Success(ToMealDetailDto(newMeal));
+    }
+
+    private async Task<MealType?> ResolveMealType(int? mealTypeId, string mealTypeName)
+    {
+        if (mealTypeId.HasValue)
+            return await _mealTypeRepository.GetByIdAsync(mealTypeId.Value);
+        return await _mealTypeRepository.GetByNameAsync(mealTypeName);
     }
     public async Task<Result<IEnumerable<MealSummaryResponse>>> GetAllMealsAsync(Guid userId)
     {
@@ -79,6 +91,7 @@ public class MealService : IMealService
             Description: meal.Description,
             Notes: meal.Notes,
             MealTypeId: meal.MealTypeId,
+            MealTypeName: meal.MealType.Name,
             IsMultiDayMeal: meal.IsMultiDayMeal,
             OwnerUserId: meal.OwnerUserId
         ));
@@ -125,6 +138,7 @@ public class MealService : IMealService
                     Description: meal.Description,
                     Notes: meal.Notes,
                     MealTypeId: meal.MealTypeId,
+                    MealTypeName: meal.MealType.Name,
                     IsMultiDayMeal: meal.IsMultiDayMeal,
                     OwnerUserId: meal.OwnerUserId
                 ));
@@ -166,6 +180,7 @@ public class MealService : IMealService
             Description: meal.Description,
             Notes: meal.Notes,
             MealTypeId: meal.MealTypeId,
+            MealTypeName: meal.MealType.Name,
             IsMultiDayMeal: meal.IsMultiDayMeal,
             OwnerUserId: meal.OwnerUserId,
             CreatedAt: meal.CreatedAt,
@@ -181,14 +196,26 @@ public class MealService : IMealService
         if (!await UserHasEditAccessToMeal(userId, mealDto.Id))
             return Result<MealDetailResponse>.Failure(MealErrors.Unauthorized);
 
+        var existing = await _mealRepository.GetByIdAsync(mealDto.Id);
+        if (existing == null)
+            return Result<MealDetailResponse>.Failure(MealErrors.NotFound);
+
+        var mealType = await ResolveMealType(mealDto.MealTypeId, mealDto.MealTypeName);
+        if (mealType == null)
+            return Result<MealDetailResponse>.Failure(MealErrors.InvalidInput);
+
         var mealEntity = new Meal
         {
             Id = mealDto.Id,
             Name = mealDto.Name ?? string.Empty,
             Description = mealDto.Description,
             Notes = mealDto.Notes,
-            MealTypeId = mealDto.MealTypeId,
+            MealTypeId = mealType.Id,
+            MealType = mealType,
             IsMultiDayMeal = mealDto.IsMultiDayMeal,
+            CreatedAt = existing.CreatedAt,
+            CreatedBy = existing.CreatedBy,
+            OwnerUserId = existing.OwnerUserId,
             UpdatedBy = userId,
             UpdatedAt = DateTime.UtcNow
         };
@@ -263,20 +290,32 @@ public class MealService : IMealService
         if (!await UserHasEditAccessToMeal(userId, mealItemRequest.MealId))
             return Result<MealItemDetailResponse>.Failure(MealErrors.Unauthorized);
 
+        var itemType = await ResolveItemType(mealItemRequest.ItemTypeId, mealItemRequest.ItemTypeName);
+        if (itemType == null)
+            return Result<MealItemDetailResponse>.Failure(MealItemErrors.InvalidInput);
+
         var mealItemEntity = new MealItem
         {
             Name = mealItemRequest.Name,
             MealId = mealItemRequest.MealId,
             RecipeId = mealItemRequest.RecipeId,
-            ItemTypeId = mealItemRequest.ItemTypeId,
+            ItemTypeId = itemType.Id,
+            ItemType = itemType,
             CreatedAt = DateTime.UtcNow,
-            CreatedBy = mealItemRequest.CreatedBy
+            CreatedBy = userId
         };
         var newMealItem = await _mealItemRepository.CreateAsync(mealItemEntity);
         if (newMealItem == null)
             return Result<MealItemDetailResponse>.Failure(MealErrors.UnableToCreate);
 
         return Result<MealItemDetailResponse>.Success(ToMealItemDto(newMealItem));
+    }
+
+    private async Task<MealItemType?> ResolveItemType(int? itemTypeId, string itemTypeName)
+    {
+        if (itemTypeId.HasValue)
+            return await _mealItemTypeRepository.GetByIdAsync(itemTypeId.Value);
+        return await _mealItemTypeRepository.GetByNameAsync(itemTypeName);
     }
 
     public async Task<Result<IEnumerable<MealItemDetailResponse>>> GetMealItemsByMealIdAsync(Guid userId, Guid mealId)
@@ -314,13 +353,21 @@ public class MealService : IMealService
         if (!await UserHasEditAccessToMeal(userId, existing.MealId))
             return Result<MealItemDetailResponse>.Failure(MealErrors.Unauthorized);
 
+        var itemType = await ResolveItemType(mealItemRequest.ItemTypeId, mealItemRequest.ItemTypeName);
+        if (itemType == null)
+            return Result<MealItemDetailResponse>.Failure(MealItemErrors.InvalidInput);
+
         var mealItemEntity = new MealItem
         {
             Id = mealItemRequest.Id,
             Name = mealItemRequest.Name,
+            MealId = existing.MealId,
             RecipeId = mealItemRequest.RecipeId,
-            ItemTypeId = mealItemRequest.ItemTypeId,
-            UpdatedBy = mealItemRequest.UpdatedBy,
+            ItemTypeId = itemType.Id,
+            ItemType = itemType,
+            CreatedAt = existing.CreatedAt,
+            CreatedBy = existing.CreatedBy,
+            UpdatedBy = userId,
             UpdatedAt = DateTime.UtcNow
         };
         var updatedMealItem = await _mealItemRepository.UpdateAsync(mealItemEntity);
@@ -403,6 +450,7 @@ public class MealService : IMealService
         Description: meal.Description,
         Notes: meal.Notes,
         MealTypeId: meal.MealTypeId,
+        MealTypeName: meal.MealType.Name,
         IsMultiDayMeal: meal.IsMultiDayMeal,
         OwnerUserId: meal.OwnerUserId,
         CreatedAt: meal.CreatedAt,

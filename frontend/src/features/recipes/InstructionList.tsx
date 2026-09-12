@@ -6,7 +6,7 @@ import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import type { RecipeInstruction } from '../../types/recipe'
 
 interface InstructionListProps {
-  recipeId: number
+  recipeId: string
   instructions: RecipeInstruction[]
   canEdit: boolean
 }
@@ -19,10 +19,10 @@ export default function InstructionList({ recipeId, instructions, canEdit }: Ins
   const [adding, setAdding] = useState(false)
   const [newText, setNewText] = useState('')
 
-  const [editingId, setEditingId] = useState<number | null>(null)
+  const [editingId, setEditingId] = useState<string | null>(null)
   const [editText, setEditText] = useState('')
 
-  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null)
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
 
   const sorted = [...instructions].sort((a, b) => (a.stepNumber ?? 0) - (b.stepNumber ?? 0))
 
@@ -34,7 +34,7 @@ export default function InstructionList({ recipeId, instructions, canEdit }: Ins
     setNewText('')
   }
 
-  async function handleUpdate(id: number) {
+  async function handleUpdate(id: string) {
     const instruction = instructions.find(i => i.id === id)
     if (!instruction || !editText.trim()) return
     await updateInstruction.mutateAsync({
@@ -44,7 +44,7 @@ export default function InstructionList({ recipeId, instructions, canEdit }: Ins
     setEditingId(null)
   }
 
-  async function handleDelete(id: number) {
+  async function handleDelete(id: string) {
     await deleteInstruction.mutateAsync(id)
     setConfirmDeleteId(null)
   }

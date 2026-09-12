@@ -12,21 +12,21 @@ import LoadingSpinner from '../../components/ui/LoadingSpinner'
 import { mealSchema, type MealFormData } from './mealSchema'
 
 const MEAL_TYPE_OPTIONS = [
-  { value: 'Breakfast', label: 'Breakfast' },
-  { value: 'Lunch', label: 'Lunch' },
-  { value: 'Dinner', label: 'Dinner' },
-  { value: 'Snack', label: 'Snack' },
+  { value: 'breakfast', label: 'Breakfast' },
+  { value: 'lunch', label: 'Lunch' },
+  { value: 'dinner', label: 'Dinner' },
+  { value: 'snack', label: 'Snack' },
 ]
 
 export default function MealFormPage() {
   const { id } = useParams<{ id?: string }>()
-  const mealId = id ? Number(id) : undefined
+  const mealId = id
   const isEdit = mealId !== undefined
   const navigate = useNavigate()
 
-  const { data: meal, isLoading: isLoadingMeal } = useMeal(mealId ?? 0)
+  const { data: meal, isLoading: isLoadingMeal } = useMeal(mealId)
   const createMeal = useCreateMeal()
-  const updateMeal = useUpdateMeal(mealId ?? 0)
+  const updateMeal = useUpdateMeal(mealId ?? '')
 
   const {
     register,
@@ -35,7 +35,7 @@ export default function MealFormPage() {
     formState: { errors, isSubmitting },
   } = useForm<MealFormData>({
     resolver: zodResolver(mealSchema),
-    defaultValues: { mealType: 'Dinner', isMultiDayMeal: false },
+    defaultValues: { mealType: 'dinner', isMultiDayMeal: false },
   })
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export default function MealFormPage() {
         name: meal.name ?? '',
         description: meal.description ?? '',
         notes: meal.notes ?? '',
-        mealType: meal.mealType,
+        mealType: meal.mealTypeName,
         isMultiDayMeal: meal.isMultiDayMeal,
       })
     }
@@ -55,7 +55,7 @@ export default function MealFormPage() {
       name: data.name,
       description: data.description || undefined,
       notes: data.notes || undefined,
-      mealType: data.mealType,
+      mealTypeName: data.mealType,
       isMultiDayMeal: data.isMultiDayMeal ?? false,
     }
     if (isEdit && mealId) {

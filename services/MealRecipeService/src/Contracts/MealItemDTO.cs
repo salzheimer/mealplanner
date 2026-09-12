@@ -23,7 +23,7 @@ public record CreateMealItemRequest(
     string Name,
     Guid? RecipeId,
     Guid MealId,
-    int ItemTypeId,
+    int? ItemTypeId,
     string ItemTypeName,
     Guid CreatedBy
 );
@@ -32,7 +32,7 @@ public record UpdateMealItemRequest(
     string Name,
     Guid? RecipeId,
     Guid MealId,
-    int ItemTypeId,
+    int? ItemTypeId,
     string ItemTypeName,
     Guid UpdatedBy
 );

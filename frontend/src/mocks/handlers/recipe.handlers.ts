@@ -12,7 +12,7 @@ export const recipeHandlers = [
   }),
 
   http.get('/api/recipes/:id', ({ params }) => {
-    return HttpResponse.json(recipeFixtures.detail(Number(params.id)))
+    return HttpResponse.json(recipeFixtures.detail(params.id as string))
   }),
 
   http.post('/api/recipes', async ({ request }) => {
@@ -20,7 +20,7 @@ export const recipeHandlers = [
     const newRecipe = {
       ...recipeFixtures.list[0],
       ...body,
-      id: 99,
+      id: 'recipe-99',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     }
@@ -28,13 +28,13 @@ export const recipeHandlers = [
   }),
 
   http.post('/api/recipes/:recipeId/clone', ({ params }) => {
-    const original = recipeFixtures.detail(Number(params.recipeId))
-    return HttpResponse.json({ ...original, id: 100, name: `${original.name} (copy)` }, { status: 201 })
+    const original = recipeFixtures.detail(params.recipeId as string)
+    return HttpResponse.json({ ...original, id: 'recipe-100', name: `${original.name} (copy)` }, { status: 201 })
   }),
 
   http.put('/api/recipes/:recipeId', async ({ params, request }) => {
     const body = await request.json() as UpdateRecipe
-    const existing = recipeFixtures.detail(Number(params.recipeId))
+    const existing = recipeFixtures.detail(params.recipeId as string)
     return HttpResponse.json({ ...existing, ...body, updatedAt: new Date().toISOString() })
   }),
 
@@ -44,15 +44,15 @@ export const recipeHandlers = [
 
   // Ingredients
   http.get('/api/recipes/:recipeId/ingredients', ({ params }) => {
-    const detail = recipeFixtures.detail(Number(params.recipeId))
+    const detail = recipeFixtures.detail(params.recipeId as string)
     return HttpResponse.json(detail.ingredients)
   }),
 
   http.post('/api/recipes/:recipeId/ingredients', async ({ params, request }) => {
     const body = await request.json() as CreateRecipeIngredient
     const newIngredient = {
-      id: 200,
-      recipeId: Number(params.recipeId),
+      id: 'ingredient-200',
+      recipeId: params.recipeId as string,
       name: body.name ?? null,
       amount: body.amount ?? null,
       measurementType: body.measurementType ?? null,
@@ -65,8 +65,8 @@ export const recipeHandlers = [
 
   http.put('/api/recipes/:recipeId/ingredients/:ingredientId', async ({ params, request }) => {
     const body = await request.json() as UpdateRecipeIngredient
-    const detail = recipeFixtures.detail(Number(params.recipeId))
-    const existing = detail.ingredients.find(i => i.id === Number(params.ingredientId))
+    const detail = recipeFixtures.detail(params.recipeId as string)
+    const existing = detail.ingredients.find(i => i.id === params.ingredientId)
     return HttpResponse.json({ ...existing, ...body, updatedAt: new Date().toISOString() })
   }),
 
@@ -76,15 +76,15 @@ export const recipeHandlers = [
 
   // Instructions
   http.get('/api/recipes/:recipeId/instructions', ({ params }) => {
-    const detail = recipeFixtures.detail(Number(params.recipeId))
+    const detail = recipeFixtures.detail(params.recipeId as string)
     return HttpResponse.json(detail.instructions)
   }),
 
   http.post('/api/recipes/:recipeId/instructions', async ({ params, request }) => {
     const body = await request.json() as CreateRecipeInstruction
     const newInstruction = {
-      id: 300,
-      recipeId: Number(params.recipeId),
+      id: 'instruction-300',
+      recipeId: params.recipeId as string,
       stepNumber: body.stepNumber ?? null,
       description: body.description ?? null,
       note: body.note ?? null,
@@ -96,8 +96,8 @@ export const recipeHandlers = [
 
   http.put('/api/recipes/:recipeId/instructions/:instructionId', async ({ params, request }) => {
     const body = await request.json() as UpdateRecipeInstruction
-    const detail = recipeFixtures.detail(Number(params.recipeId))
-    const existing = detail.instructions.find(i => i.id === Number(params.instructionId))
+    const detail = recipeFixtures.detail(params.recipeId as string)
+    const existing = detail.instructions.find(i => i.id === params.instructionId)
     return HttpResponse.json({ ...existing, ...body, updatedAt: new Date().toISOString() })
   }),
 

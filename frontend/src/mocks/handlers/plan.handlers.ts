@@ -39,7 +39,7 @@ export const planHandlers = [
   }),
 
   http.get('/api/plans/:id', ({ params }) => {
-    return HttpResponse.json(planFixtures.detail(Number(params.id)))
+    return HttpResponse.json(planFixtures.detail(params.id as string))
   }),
 
   http.post('/api/plans', async ({ request }) => {
@@ -47,7 +47,7 @@ export const planHandlers = [
     const newPlan = {
       ...planFixtures.list[0],
       ...body,
-      id: 99,
+      id: 'plan-99',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     }
@@ -56,7 +56,7 @@ export const planHandlers = [
 
   http.put('/api/plans/:planId', async ({ params, request }) => {
     const body = await request.json() as UpdatePlan
-    const existing = planFixtures.detail(Number(params.planId))
+    const existing = planFixtures.detail(params.planId as string)
     return HttpResponse.json({ ...existing, ...body, updatedAt: new Date().toISOString() })
   }),
 
@@ -71,12 +71,12 @@ export const planHandlers = [
 
   http.post('/api/plans/shares', async ({ request }) => {
     const body = await request.json() as CreatePlanShare
-    return HttpResponse.json({ id: 1, ...body, createdAt: new Date().toISOString() }, { status: 201 })
+    return HttpResponse.json({ id: 'planshare-1', ...body, createdAt: new Date().toISOString() }, { status: 201 })
   }),
 
   http.put('/api/plans/:planId/shares/:shareId', async ({ request }) => {
     const body = await request.json() as UpdatePlanShare
-    return HttpResponse.json({ id: 1, ...body, updatedAt: new Date().toISOString() })
+    return HttpResponse.json({ id: 'planshare-1', ...body, updatedAt: new Date().toISOString() })
   }),
 
   http.delete('/api/plans/:planId/shares/:planShareId', () => {
@@ -108,7 +108,7 @@ export const planHandlers = [
   }),
 
   http.get('/api/mealplan/:id', ({ params }) => {
-    const found = planFixtures.mealPlans.find(mp => mp.id === Number(params.id))
+    const found = planFixtures.mealPlans.find(mp => mp.id === params.id)
     if (!found) return HttpResponse.json({ message: 'Not found' }, { status: 404 })
     return HttpResponse.json(found)
   }),
@@ -116,12 +116,12 @@ export const planHandlers = [
   http.post('/api/mealplan', async ({ request }) => {
     const body = await request.json() as CreateMealPlan
     const newMealPlan = {
-      id: 99,
+      id: 'mealplan-99',
       mealId: body.mealId,
       planId: body.planId,
       serveDate: body.serveDate ?? null,
       endDate: body.endDate ?? null,
-      addedByUserId: 1,
+      addedByUserId: 'user-1',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     }
@@ -140,18 +140,18 @@ export const planHandlers = [
 
   // Meal item plans
   http.get('/api/mealplan/:mealPlanId/mealitems', ({ params }) => {
-    return HttpResponse.json(planFixtures.mealItemPlans(Number(params.mealPlanId)))
+    return HttpResponse.json(planFixtures.mealItemPlans(params.mealPlanId as string))
   }),
 
   http.post('/api/mealplan/:mealPlanId/mealitems', async ({ params, request }) => {
     const body = await request.json() as CreateMealItemPlan
     const newItem = {
-      id: 200,
-      mealPlanId: Number(params.mealPlanId),
+      id: 'mealitemplan-200',
+      mealPlanId: params.mealPlanId as string,
       mealItemId: body.mealItemId,
-      assignedToUserId: body.assignedToUserId ?? null,
+      assignedToUser: body.assignedToUser ?? null,
       assignedToGuestName: body.assignedToGuestName ?? null,
-      status: body.status ?? 'Unknown',
+      statusTypeName: body.statusTypeName ?? 'unknown',
       notes: body.notes ?? null,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -161,7 +161,7 @@ export const planHandlers = [
 
   http.put('/api/mealplan/:mealPlanId/mealitems/:mealItemId', async ({ params, request }) => {
     const body = await request.json() as UpdateMealItemPlan
-    const existing = planFixtures.mealItemPlans(Number(params.mealPlanId)).find(i => i.id === Number(params.mealItemId))
+    const existing = planFixtures.mealItemPlans(params.mealPlanId as string).find(i => i.id === params.mealItemId)
     return HttpResponse.json({ ...existing, ...body, updatedAt: new Date().toISOString() })
   }),
 

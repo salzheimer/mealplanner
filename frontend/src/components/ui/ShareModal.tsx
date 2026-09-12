@@ -5,7 +5,7 @@ import Select from './Select'
 import type { Permission, ResourcePermission } from '../../types/shared'
 
 interface UserSearchResult {
-  id: number
+  id: string
   email: string
   displayName?: string
 }
@@ -16,16 +16,16 @@ interface ShareModalProps {
   resourceName: string
   shares: ResourcePermission[]
   isLoadingShares: boolean
-  onGrantShare: (subjectId: number, permission: Permission) => Promise<void>
-  onRevokeShare: (shareId: number) => Promise<void>
+  onGrantShare: (subjectId: string, permission: Permission) => Promise<void>
+  onRevokeShare: (shareId: string) => Promise<void>
   onSearchUsers: (query: string) => Promise<UserSearchResult[]>
 }
 
 const PERMISSION_OPTIONS: { value: Permission; label: string }[] = [
-  { value: 'View', label: 'View' },
-  { value: 'Comment', label: 'Comment' },
-  { value: 'Edit', label: 'Edit' },
-  { value: 'Manage', label: 'Manage' },
+  { value: 'view', label: 'View' },
+  { value: 'comment', label: 'Comment' },
+  { value: 'edit', label: 'Edit' },
+  { value: 'manage', label: 'Manage' },
 ]
 
 export default function ShareModal({
@@ -41,10 +41,10 @@ export default function ShareModal({
   const [searchQuery, setSearchQuery] = useState('')
   const [searchResults, setSearchResults] = useState<UserSearchResult[]>([])
   const [selectedUser, setSelectedUser] = useState<UserSearchResult | null>(null)
-  const [permission, setPermission] = useState<Permission>('View')
+  const [permission, setPermission] = useState<Permission>('view')
   const [isSearching, setIsSearching] = useState(false)
   const [isGranting, setIsGranting] = useState(false)
-  const [revokingId, setRevokingId] = useState<number | null>(null)
+  const [revokingId, setRevokingId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   async function handleSearch() {
@@ -71,7 +71,7 @@ export default function ShareModal({
       setSearchQuery('')
       setSearchResults([])
       setSelectedUser(null)
-      setPermission('View')
+      setPermission('view')
     } catch {
       setError('Failed to share. Please try again.')
     } finally {
@@ -79,7 +79,7 @@ export default function ShareModal({
     }
   }
 
-  async function handleRevoke(shareId: number) {
+  async function handleRevoke(shareId: string) {
     setRevokingId(shareId)
     try {
       await onRevokeShare(shareId)
@@ -172,7 +172,7 @@ export default function ShareModal({
                 <li key={share.id} className="flex items-center justify-between text-sm">
                   <span className="text-gray-700">User #{share.subjectId}</span>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-gray-500">{share.permission}</span>
+                    <span className="text-xs text-gray-500 capitalize">{share.permission}</span>
                     <Button
                       variant="ghost"
                       size="sm"

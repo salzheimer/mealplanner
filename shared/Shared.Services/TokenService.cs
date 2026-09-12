@@ -26,17 +26,19 @@ public class TokenService
         return Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
     }
 
-    public string GenerateToken(Guid userId, string email, TimeSpan expiresIn)
+    public string GenerateToken(Guid userId, string email, TimeSpan expiresIn, string? displayName = null)
     {
         var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secret));
         var credentials = new SigningCredentials(signingKey, SecurityAlgorithms.HmacSha256);
 
-        var claims = new[]
+        var claims = new List<Claim>
         {
             new Claim(JwtRegisteredClaimNames.Sub, userId.ToString()),
             new Claim(JwtRegisteredClaimNames.Email, email),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         };
+        if (!string.IsNullOrEmpty(displayName))
+            claims.Add(new Claim("displayName", displayName));
 
         var token = new JwtSecurityToken(
             issuer: _issuer,

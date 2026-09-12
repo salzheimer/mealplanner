@@ -10,7 +10,7 @@ interface MealPlanSlotProps {
   date: string
   dateLabel: string
   mealPlans: MealPlan[]
-  planId: number
+  planId: string
   isToday: boolean
   canEdit: boolean
 }
@@ -20,9 +20,9 @@ export default function MealPlanSlot({ date, dateLabel, mealPlans, planId, isTod
   const deleteMealPlan = useDeleteMealPlan()
 
   const [addOpen, setAddOpen] = useState(false)
-  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null)
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
 
-  const getMealName = (mealId: number) => meals.find(m => m.id === mealId)?.name ?? `Meal #${mealId}`
+  const getMealName = (mealId: string) => meals.find(m => m.id === mealId)?.name ?? `Meal #${mealId}`
 
   return (
     <div

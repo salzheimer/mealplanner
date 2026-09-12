@@ -68,7 +68,7 @@ describe('RecipeListPage', () => {
 
 describe('RecipeDetailPage', () => {
   it('renders recipe details with ingredients and instructions', async () => {
-    renderWithRouter(appRoutes, ['/recipes/1'])
+    renderWithRouter(appRoutes, ['/recipes/recipe-1'])
     expect(await screen.findByRole('heading', { name: 'Pasta Primavera' })).toBeInTheDocument()
     // Ingredients
     expect(await screen.findByText(/penne pasta/i)).toBeInTheDocument()
@@ -79,7 +79,7 @@ describe('RecipeDetailPage', () => {
 
   it('shows error when recipe not found', async () => {
     server.use(http.get('/api/recipes/:id', () => HttpResponse.json({ message: 'Not found' }, { status: 404 })))
-    renderWithRouter(appRoutes, ['/recipes/999'])
+    renderWithRouter(appRoutes, ['/recipes/recipe-999'])
     expect(await screen.findByText(/recipe not found/i)).toBeInTheDocument()
   })
 })
@@ -112,8 +112,8 @@ describe('RecipeFormPage (create)', () => {
 
 describe('RecipeFormPage (edit)', () => {
   it('pre-fills form with existing recipe data', async () => {
-    renderWithRouter(appRoutes, ['/recipes/1/edit'])
+    renderWithRouter(appRoutes, ['/recipes/recipe-1/edit'])
     const nameInput = await screen.findByLabelText(/recipe name/i)
-    expect((nameInput as HTMLInputElement).value).toBe(recipeFixtures.detail(1).name)
+    expect((nameInput as HTMLInputElement).value).toBe(recipeFixtures.detail('recipe-1').name)
   })
 })

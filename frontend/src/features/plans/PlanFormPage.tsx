@@ -11,13 +11,13 @@ import { planSchema, type PlanFormData } from './planSchema'
 
 export default function PlanFormPage() {
   const { id } = useParams<{ id?: string }>()
-  const planId = id ? Number(id) : undefined
+  const planId = id
   const isEdit = planId !== undefined
   const navigate = useNavigate()
 
-  const { data: plan, isLoading: isLoadingPlan } = usePlan(planId ?? 0)
+  const { data: plan, isLoading: isLoadingPlan } = usePlan(planId)
   const createPlan = useCreatePlan()
-  const updatePlan = useUpdatePlan(planId ?? 0)
+  const updatePlan = useUpdatePlan(planId ?? '')
 
   const {
     register,

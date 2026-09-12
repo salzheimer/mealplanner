@@ -68,7 +68,7 @@ public class AuthController : BaseController
         }
 
         var user = await _userService.CreateUserAsync(new CreateUserRequest(Email: request.Email, Password: request.Password, DisplayName: request.DisplayName));
-        return user.IsSuccess ? await IssueTokens(user.Value!.Id, user.Value.Email) : BadRequest();
+        return user.IsSuccess ? await IssueTokens(user.Value!.Id, user.Value.Email, user.Value.DisplayName) : BadRequest();
     }
 
     [HttpPost("login")]
@@ -79,7 +79,7 @@ public class AuthController : BaseController
 
         var user = await _userService.FindByEmail(request.Email);
         if (!user.IsSuccess || user.Value == null) return HandleResult(Result<LoginResponse>.Failure(UserErrors.NotFound));
-        return await IssueTokens(user.Value!.Id, user.Value.Email);
+        return await IssueTokens(user.Value!.Id, user.Value.Email, user.Value.DisplayName);
     }
 
     [HttpPost("refresh")]
@@ -95,7 +95,7 @@ public class AuthController : BaseController
             return HandleResult(Result<LoginResponse>.Failure(UserErrors.NotFound));
 
         await _sessionRepository.RevokeAsync(session.Id);
-        return await IssueTokens(user.Value.Id, user.Value.Email);
+        return await IssueTokens(user.Value.Id, user.Value.Email, user.Value.DisplayName);
     }
 
     [HttpPost("logout")]
@@ -133,9 +133,9 @@ public class AuthController : BaseController
 
     }
 
-    private async Task<IActionResult> IssueTokens(Guid userId, string email)
+    private async Task<IActionResult> IssueTokens(Guid userId, string email, string? displayName = null)
     {
-        var accessToken = _tokenService.GenerateToken(userId, email, TimeSpan.FromMinutes(_jwtSettings.ExpiresMinutes));
+        var accessToken = _tokenService.GenerateToken(userId, email, TimeSpan.FromMinutes(_jwtSettings.ExpiresMinutes), displayName);
         var refreshToken = TokenService.GenerateRefreshToken();
 
         var session = new Session

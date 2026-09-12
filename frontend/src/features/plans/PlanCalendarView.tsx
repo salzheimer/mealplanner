@@ -8,7 +8,7 @@ import { isToday } from '../../utils/dateUtils'
 import type { MealPlan } from '../../types/plan'
 
 interface PlanCalendarViewProps {
-  planId: number
+  planId: string
   allMealPlans?: MealPlan[]
   canEdit: boolean
 }

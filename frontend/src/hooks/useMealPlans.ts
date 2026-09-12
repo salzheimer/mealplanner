@@ -33,20 +33,20 @@ export function useUpdateMealPlan() {
 export function useDeleteMealPlan() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (id: number) => mealPlanService.delete(id),
+    mutationFn: (id: string) => mealPlanService.delete(id),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.mealPlans.all }),
   })
 }
 
-export function useMealPlanItems(mealPlanId: number) {
+export function useMealPlanItems(mealPlanId: string) {
   return useQuery({
     queryKey: queryKeys.mealPlans.items(mealPlanId),
     queryFn: () => mealPlanService.items.list(mealPlanId),
-    enabled: mealPlanId > 0,
+    enabled: Boolean(mealPlanId),
   })
 }
 
-export function useCreateMealItemPlan(mealPlanId: number) {
+export function useCreateMealItemPlan(mealPlanId: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (data: CreateMealItemPlan) => mealPlanService.items.create(mealPlanId, data),
@@ -54,10 +54,10 @@ export function useCreateMealItemPlan(mealPlanId: number) {
   })
 }
 
-export function useUpdateMealItemPlan(mealPlanId: number) {
+export function useUpdateMealItemPlan(mealPlanId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: UpdateMealItemPlan }) =>
+    mutationFn: ({ id, data }: { id: string; data: UpdateMealItemPlan }) =>
       mealPlanService.items.update(mealPlanId, id, data),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.mealPlans.items(mealPlanId) }),
   })
@@ -66,7 +66,7 @@ export function useUpdateMealItemPlan(mealPlanId: number) {
 export function useDeleteMealItemPlan() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (mealItemPlanId: number) => mealPlanService.items.delete(mealItemPlanId),
+    mutationFn: (mealItemPlanId: string) => mealPlanService.items.delete(mealItemPlanId),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.mealPlans.all }),
   })
 }

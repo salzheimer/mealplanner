@@ -6,13 +6,13 @@ import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import type { RecipeIngredient } from '../../types/recipe'
 
 interface IngredientListProps {
-  recipeId: number
+  recipeId: string
   ingredients: RecipeIngredient[]
   canEdit: boolean
 }
 
 interface EditState {
-  id: number
+  id: string
   name: string
   amount: string
   measurementType: string
@@ -31,7 +31,7 @@ export default function IngredientList({ recipeId, ingredients, canEdit }: Ingre
   const [newNote, setNewNote] = useState('')
 
   const [editing, setEditing] = useState<EditState | null>(null)
-  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null)
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
 
   async function handleAdd() {
     if (!newName.trim()) return
@@ -63,7 +63,7 @@ export default function IngredientList({ recipeId, ingredients, canEdit }: Ingre
     setEditing(null)
   }
 
-  async function handleDelete(id: number) {
+  async function handleDelete(id: string) {
     await deleteIngredient.mutateAsync(id)
     setConfirmDeleteId(null)
   }

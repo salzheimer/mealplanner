@@ -17,11 +17,11 @@ export function useSharedMeals() {
   })
 }
 
-export function useMeal(id: number) {
+export function useMeal(id: string | undefined) {
   return useQuery({
-    queryKey: queryKeys.meals.detail(id),
-    queryFn: () => mealService.get(id),
-    enabled: id > 0,
+    queryKey: queryKeys.meals.detail(id ?? ''),
+    queryFn: () => mealService.get(id!),
+    enabled: id !== undefined,
   })
 }
 
@@ -33,7 +33,7 @@ export function useCreateMeal() {
   })
 }
 
-export function useUpdateMeal(id: number) {
+export function useUpdateMeal(id: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (data: UpdateMeal) => mealService.update(id, data),
@@ -47,20 +47,20 @@ export function useUpdateMeal(id: number) {
 export function useDeleteMeal() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (id: number) => mealService.delete(id),
+    mutationFn: (id: string) => mealService.delete(id),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.meals.all }),
   })
 }
 
-export function useMealItems(mealId: number) {
+export function useMealItems(mealId: string | undefined) {
   return useQuery({
-    queryKey: queryKeys.meals.items(mealId),
-    queryFn: () => mealService.items.list(mealId),
-    enabled: mealId > 0,
+    queryKey: queryKeys.meals.items(mealId ?? ''),
+    queryFn: () => mealService.items.list(mealId!),
+    enabled: mealId !== undefined,
   })
 }
 
-export function useCreateMealItem(mealId: number) {
+export function useCreateMealItem(mealId: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (data: CreateMealItem) => mealService.items.create(mealId, data),
@@ -68,7 +68,7 @@ export function useCreateMealItem(mealId: number) {
   })
 }
 
-export function useUpdateMealItem(mealId: number) {
+export function useUpdateMealItem(mealId: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (data: UpdateMealItem) => mealService.items.update(data),
@@ -76,10 +76,10 @@ export function useUpdateMealItem(mealId: number) {
   })
 }
 
-export function useDeleteMealItem(mealId: number) {
+export function useDeleteMealItem(mealId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (mealItemId: number) => mealService.items.delete(mealItemId),
+    mutationFn: (mealItemId: string) => mealService.items.delete(mealItemId),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.meals.items(mealId) }),
   })
 }

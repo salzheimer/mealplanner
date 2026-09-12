@@ -15,7 +15,7 @@ import type { Permission, ResourcePermission } from '../../types/shared'
 
 export default function RecipeDetailPage() {
   const { id } = useParams<{ id: string }>()
-  const recipeId = Number(id)
+  const recipeId = id!
   const navigate = useNavigate()
   const { user } = useAuth()
 
@@ -45,13 +45,13 @@ export default function RecipeDetailPage() {
     }
   }
 
-  async function handleGrantShare(subjectId: number, permission: Permission) {
-    await recipeService.shares.grant(recipeId, { subjectType: 'User', subjectId, permission })
+  async function handleGrantShare(subjectId: string, permission: Permission) {
+    await recipeService.shares.grant(recipeId, { subjectType: 'user', subjectId, permission })
     const data = await recipeService.shares.list(recipeId)
     setShares(data)
   }
 
-  async function handleRevokeShare(shareId: number) {
+  async function handleRevokeShare(shareId: string) {
     await recipeService.shares.revoke(recipeId, shareId)
     setShares(prev => prev.filter(s => s.id !== shareId))
   }

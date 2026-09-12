@@ -7,14 +7,15 @@ import LoadingSpinner from '../../components/ui/LoadingSpinner'
 import PageHeader from '../../components/layout/PageHeader'
 import MealCard from './MealCard'
 import type { MealType } from '../../types/shared'
+import { displayLabel } from '../../utils/labels'
 
-const MEAL_TYPES: MealType[] = ['Breakfast', 'Lunch', 'Dinner', 'Snack']
+const MEAL_TYPES: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack']
 
 export default function MealListPage() {
   const { data: meals, isLoading, error } = useMeals()
   const [activeFilter, setActiveFilter] = useState<MealType | null>(null)
 
-  const filtered = activeFilter ? meals?.filter(m => m.mealType === activeFilter) : meals
+  const filtered = activeFilter ? meals?.filter(m => m.mealTypeName === activeFilter) : meals
 
   if (isLoading) {
     return (
@@ -60,14 +61,14 @@ export default function MealListPage() {
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
-            {type}
+            {displayLabel(type)}
           </button>
         ))}
       </div>
 
       {filtered && filtered.length === 0 ? (
         <EmptyState
-          heading={activeFilter ? `No ${activeFilter} meals` : 'No meals yet'}
+          heading={activeFilter ? `No ${displayLabel(activeFilter)} meals` : 'No meals yet'}
           description={activeFilter ? undefined : 'Create your first meal to start planning.'}
           action={
             !activeFilter ? (

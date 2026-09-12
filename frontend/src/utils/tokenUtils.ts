@@ -26,7 +26,7 @@ export function userFromToken(token: string): AuthUser | null {
   const payload = decodeJwt(token)
   if (!payload) return null
   return {
-    id: Number(payload.sub),
+    id: payload.sub,
     email: payload.email,
     displayName: payload.displayName,
   }

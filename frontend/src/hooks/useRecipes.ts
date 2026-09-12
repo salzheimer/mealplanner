@@ -17,11 +17,11 @@ export function useSharedRecipes() {
   })
 }
 
-export function useRecipe(id: number) {
+export function useRecipe(id: string | undefined) {
   return useQuery({
-    queryKey: queryKeys.recipes.detail(id),
-    queryFn: () => recipeService.get(id),
-    enabled: id > 0,
+    queryKey: queryKeys.recipes.detail(id ?? ''),
+    queryFn: () => recipeService.get(id!),
+    enabled: id !== undefined,
   })
 }
 
@@ -33,7 +33,7 @@ export function useCreateRecipe() {
   })
 }
 
-export function useUpdateRecipe(id: number) {
+export function useUpdateRecipe(id: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (data: UpdateRecipe) => recipeService.update(id, data),
@@ -47,20 +47,20 @@ export function useUpdateRecipe(id: number) {
 export function useDeleteRecipe() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (id: number) => recipeService.delete(id),
+    mutationFn: (id: string) => recipeService.delete(id),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.recipes.all }),
   })
 }
 
-export function useRecipeIngredients(recipeId: number) {
+export function useRecipeIngredients(recipeId: string) {
   return useQuery({
     queryKey: queryKeys.recipes.ingredients(recipeId),
     queryFn: () => recipeService.ingredients.list(recipeId),
-    enabled: recipeId > 0,
+    enabled: Boolean(recipeId),
   })
 }
 
-export function useCreateIngredient(recipeId: number) {
+export function useCreateIngredient(recipeId: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (data: CreateRecipeIngredient) => recipeService.ingredients.create(recipeId, data),
@@ -68,32 +68,32 @@ export function useCreateIngredient(recipeId: number) {
   })
 }
 
-export function useUpdateIngredient(recipeId: number) {
+export function useUpdateIngredient(recipeId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: UpdateRecipeIngredient }) =>
+    mutationFn: ({ id, data }: { id: string; data: UpdateRecipeIngredient }) =>
       recipeService.ingredients.update(recipeId, id, data),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.recipes.detail(recipeId) }),
   })
 }
 
-export function useDeleteIngredient(recipeId: number) {
+export function useDeleteIngredient(recipeId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (ingredientId: number) => recipeService.ingredients.delete(recipeId, ingredientId),
+    mutationFn: (ingredientId: string) => recipeService.ingredients.delete(recipeId, ingredientId),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.recipes.detail(recipeId) }),
   })
 }
 
-export function useRecipeInstructions(recipeId: number) {
+export function useRecipeInstructions(recipeId: string) {
   return useQuery({
     queryKey: queryKeys.recipes.instructions(recipeId),
     queryFn: () => recipeService.instructions.list(recipeId),
-    enabled: recipeId > 0,
+    enabled: Boolean(recipeId),
   })
 }
 
-export function useCreateInstruction(recipeId: number) {
+export function useCreateInstruction(recipeId: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (data: CreateRecipeInstruction) => recipeService.instructions.create(recipeId, data),
@@ -101,19 +101,19 @@ export function useCreateInstruction(recipeId: number) {
   })
 }
 
-export function useUpdateInstruction(recipeId: number) {
+export function useUpdateInstruction(recipeId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: UpdateRecipeInstruction }) =>
+    mutationFn: ({ id, data }: { id: string; data: UpdateRecipeInstruction }) =>
       recipeService.instructions.update(recipeId, id, data),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.recipes.detail(recipeId) }),
   })
 }
 
-export function useDeleteInstruction(recipeId: number) {
+export function useDeleteInstruction(recipeId: string) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (instructionId: number) => recipeService.instructions.delete(recipeId, instructionId),
+    mutationFn: (instructionId: string) => recipeService.instructions.delete(recipeId, instructionId),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.recipes.detail(recipeId) }),
   })
 }
