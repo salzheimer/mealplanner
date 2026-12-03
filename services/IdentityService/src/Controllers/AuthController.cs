@@ -102,7 +102,8 @@ public class AuthController : BaseController
     [Authorize]
     public async Task<IActionResult> Logout([FromBody] RefreshRequest request)
     {
-        _logger.LogInformation($"Logout request received for token: {request.RefreshToken}");
+        var sanitizedRefreshTokenForLog = (request.RefreshToken ?? string.Empty).Replace("\r", string.Empty).Replace("\n", string.Empty);
+        _logger.LogInformation($"Logout request received for token: {sanitizedRefreshTokenForLog}");
         var session = await _sessionRepository.GetByTokenHashAsync(HashToken(request.RefreshToken));
         _logger.LogInformation($"Session lookup result: {(session == null ? "null" : $"found session for user {session.UserId}")}");
         if (session == null || session.RevokedAt != null)
